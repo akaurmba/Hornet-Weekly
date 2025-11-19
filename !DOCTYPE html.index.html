@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hornet Weekly 🐝 | Sac State Student Newsletter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --green-dark: #006633;
+      --green: #007b55;
+      --gold: #f3b71b;
+      --bg: #f5f5f5;
+      --text: #222222;
+      --muted: #666666;
+      --card-bg: #ffffff;
+      --border: #e0e0e0;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--green-dark), #004226);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px 28px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .tagline {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #e5f5ec;
+    }
+
+    main {
+      margin-bottom: 40px;
+    }
+
+    .intro-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .intro-card p {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+    }
+
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-text {
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .jump-menu {
+      background: #f0f9f6;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .jump-menu strong {
+      margin-right: 8px;
+    }
+
+    .jump-link {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1px solid #d6ebe2;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    section {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 4px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .section-tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    hr.section-divider {
+      border: none;
+      border-top: 2px solid var(--border);
+      margin: 8px 0 16px;
+    }
+
+    .top3-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .top3-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 14px 14px 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .card h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+    }
+
+    .card-footer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--green-dark);
+      color: #ffffff;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+
+    .btn:hover {
+      background: var(--green);
+      text-decoration: none;
+    }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      margin-right: 4px;
+      margin-bottom: 3px;
+    }
+
+    .pill-news {
+      background: #e0f2f1;
+      color: #004d40;
+    }
+
+    .pill-event {
+      background: #e3f2fd;
+      color: #0d47a1;
+    }
+
+    .pill-grad {
+      background: #f3e5f5;
+      color: #4a148c;
+    }
+
+    .pill-resource {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .pill-reminder {
+      background: #ffebee;
+      color: #b71c1c;
+    }
+
+    .deadline {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #c62828;
+    }
+
+    .list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-item {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+    }
+
+    .list-item-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .list-item-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .list-item p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .list-item p + p {
+      margin-top: 4px;
+    }
+
+    .link-row {
+      margin-top: 6px;
+      font-size: 0.85rem;
+    }
+
+    .link-row a {
+      margin-right: 10px;
+    }
+
+    .back-to-top {
+      text-align: right;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 16px 0 32px;
+      text-align: center;
+    }
+
+    footer .archive {
+      margin-bottom: 8px;
+    }
+
+    footer .social {
+      margin: 8px 0;
+      font-size: 0.9rem;
+    }
+
+    footer .social span {
+      margin: 0 6px;
+    }
+
+    footer .meta {
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header id="top">
+      <h1>Hornet Weekly 🐝</h1>
+      <p>Sac State’s email newsletter for students</p>
+      <p class="tagline">Week of Nov. 18, 2025 · 💚 Our Hive. Our Home. 💛 Stingers Up!</p>
+    </header>
+
+    <main>
+      <!-- Intro -->
+      <div class="intro-card">
+        <p>
+          Hey Hornets 💚 Here’s your weekly drop of what’s happening on campus —
+          events, news, deadlines, and resources to help you finish the semester
+          strong.
+        </p>
+        <p>
+          If campus is closed on a Tuesday, we’ll buzz in on the next business
+          day. Other changes to the schedule will be shared in advance.
+        </p>
+        <p class="highlight-text">
+          Items marked <strong>(UGRD)</strong> are for undergraduate students only.
+        </p>
+      </div>
+
+      <!-- Jump menu -->
+      <nav class="jump-menu" aria-label="Section navigation">
+        <strong>Jump to:</strong>
+        <a class="jump-link" href="#news">📰 News &amp; Announcements</a>
+        <a class="jump-link" href="#events">📅 Events</a>
+        <a class="jump-link" href="#grad">🎓 Grad Corner</a>
+        <a class="jump-link" href="#resources">🧰 Know Your Resources</a>
+        <a class="jump-link" href="#reminders">⏰ Reminders</a>
+      </nav>
+
+      <!-- Top 3 -->
+      <section id="top3">
+        <div class="section-header">
+          <h2>⭐ This Week’s Top 3</h2>
+        </div>
+        <p class="section-tagline">
+          Short and sweet — the three things we really don’t want you to miss.
+        </p>
+        <hr class="section-divider" />
+
+        <div class="top3-grid">
+          <article class="card">
+            <h3>Enroll for Spring 2026 Community Service Internship</h3>
+            <p class="card-meta">Spring 2026 · 1 unit of academic credit</p>
+            <p>
+              Earn a unit of academic credit and make a difference through the
+              ID 195 Community Service Internship course. Connect with community
+              partners like Happy Tails Pet Sanctuary, Loaves &amp; Fishes,
+              River City Food Bank, and more.
+            </p>
+            <a class="btn" href="#">
+              Details &amp; how to enroll
+            </a>
+            <div class="card-footer">
+              Submitted by the Community Engagement Center
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Have you registered yet? Sleigh your courses! 🎯</h3>
+            <p class="card-meta">Winter Intersession · Short-session courses</p>
+            <p>
+              Classes are filling fast! Winter Intersession is your chance to
+              chill &amp; achieve — complete requirements, keep graduation
+              moving, and stay on track to your goals. Register via MySacState.
+            </p>
+            <a class="btn" href="#">
+              Learn about Winter Intersession
+            </a>
+            <div class="card-footer">
+              Submitted by the College of Continuing Education
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Learn to save a life: Free opioid overdose training</h3>
+            <p class="card-meta">
+              Thu, Dec. 18 · 1–2 p.m. · The WELL, Wildwood Room
+            </p>
+            <p>
+              Join a free training to learn how to recognize an opioid
+              overdose, administer Naloxone (Narcan), and use fentanyl test
+              strips safely. Participants receive a free Narcan kit and test
+              strips.
+            </p>
+            <a class="btn" href="#">
+              Register on Campus Groups
+            </a>
+            <div class="card-footer">
+              Submitted by Student Health, Counseling, &amp; Wellness Services
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- News & Announcements -->
+      <section id="news">
+        <div class="section-header">
+          <h2>📰 News &amp; Announcements</h2>
+        </div>
+        <p class="section-tagline">
+          Need-to-know updates to keep you in the loop.
+        </p>
+        <hr class="section-divider" />
+
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-news">New</span>
+              Hornet Weekly updates – schedule &amp; survey prize winners
+            </div>
+            <p>
+              Thank you for reading Hornet Weekly and participating in our
+              feedback survey! Your insights will help improve this newsletter.
+              Winners will receive an email with pickup instructions — congrats
+              to the 13 winners!
+            </p>
+            <p>
+              Due to the Thanksgiving holiday, there will be no Hornet Weekly on
+              Tuesday, Nov. 25. Hornet Weekly returns Tuesday, Dec. 2, and
+              Tuesday, Dec. 9, before taking a break until the start of Spring
+              2026. Happy Holidays and best wishes on finals!
+            </p>
+            <p class="list-item-meta">
+              Submitted by Student Affairs Marketing &amp; Communications
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-news">Give back</span>
+              Wish Upon A Star gift drive to benefit families affected by HIV &amp; AIDS
+            </div>
+            <p>
+              Give back this season with the Wish Upon A Star gift drive
+              through Dec. 10. Visit the University Union or The WELL lobbies to
+              choose a wish from the display, purchase the gift, and return it
+              unwrapped with the tag attached. All donations benefit Sunburst
+              Projects, supporting families affected by HIV/AIDS.
+            </p>
+            <p class="link-row">
+              More info:
+              <a href="https://theuniversityunion.com/wish" target="_blank"
+                >theuniversityunion.com/wish</a
+              >
+            </p>
+            <p class="list-item-meta">
+              Submitted by Union WELL, Inc.
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-news">Work</span>
+              Departments hiring Academic Student Employees for Spring 2026
+            </div>
+            <p>
+              Are you interested in working as an Academic Student Employee?
+              Departments are starting to hire for their Spring 2026 openings
+              for Instructional Student Assistants, Graduate Assistants, and
+              Teaching Associates. Jobs are posted throughout the semester, so
+              make sure you keep checking for new opportunities.
+            </p>
+            <p class="list-item-meta">
+              Submitted by Office of Graduate Studies, Unit 11
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-news">On campus</span>
+              Friends of the University Library Book Bin open Nov. 19–20
+            </div>
+            <p>
+              The Friends of the University Library Book Bin, located on the
+              lower level of the University Library, will be open for used book
+              sales from 10 a.m.–3 p.m. on Wednesday, Nov. 19, and Thursday,
+              Nov. 20. Browse an extensive inventory of gently used books and
+              media.
+            </p>
+            <p>
+              Hardback and trade paperbacks are $2 each or three for $5.
+              Additional items include artwork, music scores, audio recordings,
+              LPs, CDs, DVDs, and children’s books. Cash or check only. All
+              proceeds support the University Library.
+            </p>
+            <p class="list-item-meta">
+              Submitted by Friends of the University Library
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              🗞 Keep up with the latest news at Sac State
+            </div>
+            <p class="link-row">
+              <a href="https://statehornet.com" target="_blank"
+                >The State Hornet – student-run news site</a
+              ><br />
+              <a href="#" target="_blank"
+                >Sac State on Instagram – see what's happening as it happens</a
+              ><br />
+              <a href="#" target="_blank"
+                >Sac State News &amp; Communications – highlights &amp; features</a
+              >
+            </p>
+          </li>
+        </ul>
+
+        <div class="back-to-top">
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </section>
+
+      <!-- Events -->
+      <section id="events">
+        <div class="section-header">
+          <h2>📅 Events</h2>
+        </div>
+        <p class="section-tagline">
+          Pick a few things to add to your calendar (or your “maybe” list 😉).
+        </p>
+        <hr class="section-divider" />
+
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              Ceramics Guild and Print Club Sale
+            </div>
+            <p>
+              Skip the gift cards and routine presents this year and purchase
+              unique holiday gifts crafted by your fellow art students. Browse
+              ceramics and prints and support student art programs.
+            </p>
+            <p class="list-item-meta">
+              Ceramics Sale: Nov. 18–21 · Print Sale: Nov. 18–20 (10 a.m.–4 p.m.) ·
+              Kadema Hall Breezeway
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              Take a MakerBreak in the University Library
+            </div>
+            <p>
+              Take a study timeout in the library to make a bookmark, recharge
+              your brain, and head back to class with a smile. It’s the perfect
+              way to pause and reset before Thanksgiving break.
+            </p>
+            <p class="list-item-meta">
+              Wed, Nov. 19 · 2–4 p.m. · University Library · Submitted by
+              University Library
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              Café y Conversación: Scholarship Workshop
+            </div>
+            <p>
+              Enjoy pan dulce and coffee while learning about scholarship
+              opportunities from the Scholarship Office, plus a student and
+              staff panel.
+            </p>
+            <p class="list-item-meta">
+              Wed, Nov. 19 · 1:30–3 p.m. · El Centro Serna, River Front Center ·
+              Submitted by El Centro Serna
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              Global Entrepreneurship Panel (UGRD)
+            </div>
+            <p>
+              As part of Global Entrepreneurship Week, hear from innovators in
+              physical therapy, nursing, and community leadership about how they
+              turned passion into impact. All majors welcome.
+            </p>
+            <p class="list-item-meta">
+              Wed, Nov. 19 · Noon–1 p.m. · Zoom · Submitted by the College of
+              Health and Human Services
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              Art Tonic Discusses “The Artist’s Road Map”
+            </div>
+            <p>
+              “Being an artist isn’t just creative; it’s a business.” Join
+              Art Tonic's Justina Martino and Julie Crumb for a talk about the
+              business side of being a professional artist.
+            </p>
+            <p class="list-item-meta">
+              Thu, Nov. 20 · 3–4 p.m. · Carlsen Center, University Library ·
+              Submitted by the Department of Art
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              Stretch, Breathe, and Unwind at Yoga Night 🧘‍♀️
+            </div>
+            <p>
+              Find your flow at Yoga Night, featuring yoga for all fitness
+              levels—from gentle stretches to challenging poses. Mats are
+              limited, so bring your own if possible.
+            </p>
+            <p class="list-item-meta">
+              Thu, Nov. 20 · 7 p.m. · University Union Ballroom · Hosted by
+              UNIQUE Programs &amp; The WELL
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              Film Festival: “Managing AI with EI – Stories from 2034” (UGRD)
+            </div>
+            <p>
+              The 15th annual College of Business film festival screens films
+              depicting organizational stories set in 2034, exploring how
+              AI and emotional intelligence shape future work.
+            </p>
+            <p class="list-item-meta">
+              Thu, Nov. 20 · 5:30 p.m. · University Union Hinde Auditorium ·
+              Submitted by the College of Business
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              Warm Up on the Quad — Winter Intersession Info Table ❄️🔥
+            </div>
+            <p>
+              Stop by to learn about Winter Intersession short-session courses,
+              chat with staff, and score fun prizes. Get ready to sleigh your
+              courses and stay on track for graduation.
+            </p>
+            <p class="list-item-meta">
+              Thu, Nov. 20 · 11 a.m.–1 p.m. · Library Quad · Submitted by the
+              College of Continuing Education
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              FREE Community Ride
+            </div>
+            <p>
+              Join Peak Adventures for a ride around Sac State and the
+              surrounding area. Great for learning routes, meeting people, and
+              bikes are included if you don't have your own.
+            </p>
+            <p class="list-item-meta">
+              Fri, Nov. 21 · 3 p.m. · Submitted by Peak Adventures
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-event">Event</span>
+              MLK Center’s Harambee Celebration
+            </div>
+            <p>
+              Wrap up the semester at the MLK Center’s Harambee Celebration —
+              an afternoon of music, games, meaningful conversations, and
+              delicious Afro-American cuisine. “Harambee” means “let’s pull
+              together” or “let’s unite.”
+            </p>
+            <p class="list-item-meta">
+              Wed, Dec. 3 · Noon–2 p.m. · MLK Center, Lassen Hall 2201 ·
+              Submitted by the MLK Center
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              📅 Looking for more stuff to do when you're not in class?
+            </div>
+            <p class="link-row">
+              <a href="https://events.csus.edu" target="_blank"
+                >events.csus.edu – full Sac State events</a
+              ><br />
+              <a href="#" target="_blank"
+                >Stay up-to-date with Sac State Athletics &amp; tickets</a
+              ><br />
+              <a href="#" target="_blank"
+                >Campus Eateries – find food &amp; drink spots</a
+              >
+            </p>
+          </li>
+        </ul>
+
+        <div class="back-to-top">
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </section>
+
+      <!-- Grad Corner -->
+      <section id="grad">
+        <div class="section-header">
+          <h2>🎓 Grad Corner</h2>
+        </div>
+        <p class="section-tagline">
+          For students in graduate and credential programs (and anyone thinking
+          about grad school).
+        </p>
+        <hr class="section-divider" />
+
+        <div class="intro-card" style="margin-bottom: 16px;">
+          <p>
+            Grad Corner is a dedicated section for news, announcements, events,
+            and resources just for students currently enrolled in graduate and
+            credential programs. But there’s plenty in the rest of Hornet Weekly
+            that applies to you too — so keep scrolling!
+          </p>
+        </div>
+
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-grad">Grad</span>
+              Newsletter for Fall 2025 Master and Doctoral Graduates
+            </div>
+            <p>
+              As the graduate center for the entire campus, the Office of
+              Graduate Studies (OGS) guides and assists students from admission
+              through degree completion. OGS recently released a newsletter with
+              important information for those graduating in Fall 2025.
+            </p>
+            <p class="list-item-meta">
+              Submitted by Office of Graduate Studies, Degree Services
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-grad">Grad</span>
+              Applications for Fall 2026 Open
+            </div>
+            <p>
+              Applications for entry into a Graduate Program at Sac State are
+              now open for the Fall 2026 semester. If you’re interested in which
+              programs are available and what they require, visit the Office of
+              Graduate Studies website.
+            </p>
+            <p class="list-item-meta">
+              Submitted by Office of Graduate Studies, Admissions
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-grad">Funding</span>
+              Funding for Graduate School
+            </div>
+            <p>
+              Determining how to pay for graduate school is one of the most
+              common questions students face. To help, OGS has compiled a list
+              of financial aid opportunities available to both future and
+              current graduate students.
+            </p>
+            <p class="list-item-meta">
+              Submitted by Office of Graduate Studies
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              🎓 Link up with OGS and learn more
+            </div>
+            <p class="link-row">
+              <a href="#" target="_blank">OGS Important Announcements &amp; Reminders</a
+              ><br />
+              <a href="#" target="_blank">Graduate Programs &amp; Deadlines</a><br />
+              <a href="#" target="_blank">Grad Studies Forms &amp; Manuals</a><br />
+              <a href="#" target="_blank">Grad Studies on Instagram</a>
+            </p>
+          </li>
+        </ul>
+
+        <div class="back-to-top">
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </section>
+
+      <!-- Know Your Resources -->
+      <section id="resources">
+        <div class="section-header">
+          <h2>🧰 Know Your Resources</h2>
+        </div>
+        <p class="section-tagline">
+          Stuff that makes life as a student easier — academically, financially,
+          and mentally.
+        </p>
+        <hr class="section-divider" />
+
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-resource">Wellness</span>
+              Learn to save a life: Free opioid overdose prevention training!
+            </div>
+            <p>
+              Anyone can help prevent an overdose. Join a free training to learn
+              how to spot the signs of opioid overdose, administer Naloxone
+              (Narcan), and use fentanyl test strips safely. Participants
+              receive a free Narcan kit and test strips.
+            </p>
+            <p class="list-item-meta">
+              Thu, Dec. 18 · 1–2 p.m. · The WELL, Wildwood Room (first floor) ·
+              Submitted by Student Health, Counseling, &amp; Wellness Services
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-resource">Grad</span>
+              Request for Information from the Office of Graduate Studies
+            </div>
+            <p>
+              Preparing for graduate school can be a lot, but you don’t have to
+              do it alone. Sacramento State offers resources for both current
+              students and alumni, including a Request for Information form to
+              help you as you prepare your application.
+            </p>
+            <p class="list-item-meta">
+              Submitted by Office of Graduate Studies
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              ✏️ Essential student resources
+            </div>
+            <p class="link-row">
+              <a href="#" target="_blank">Access the University Library online</a
+              ><br />
+              <a href="#" target="_blank"
+                >Information Resources &amp; Technology – tech help</a
+              ><br />
+              <a href="#" target="_blank"
+                >Campus Map – find your way or discover a new hang-out spot</a
+              >
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              Know Your Resources Archive
+            </div>
+            <p>
+              Want to view past Know Your Resources items or need a quick way to
+              reference useful links? We got you! Click through to the archive
+              and bookmark it.
+            </p>
+            <p class="link-row">
+              <a href="#" target="_blank">Open the Know Your Resources Archive</a>
+            </p>
+          </li>
+        </ul>
+
+        <div class="back-to-top">
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </section>
+
+      <!-- Reminders -->
+      <section id="reminders">
+        <div class="section-header">
+          <h2>⏰ Reminders</h2>
+        </div>
+        <p class="section-tagline">
+          Deadlines and “don’t forgets” to keep you on track.
+        </p>
+        <hr class="section-divider" />
+
+        <ul class="list">
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-reminder">Today</span>
+              Beyond DACA Alternative Pathways
+            </div>
+            <p>
+              Join the Dreamer Resource Center for a workshop on internships,
+              fellowships, and alternative opportunities designed for
+              undocumented students to thrive.
+            </p>
+            <p class="list-item-meta">
+              Today, Nov. 18 · Noon–1 p.m. · Lassen Hall 3010 · Submitted by the
+              Dreamer Resource Center
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-reminder">Safety</span>
+              Be Safe, Be Seen
+            </div>
+            <p>
+              It's getting darker earlier, so if you ride a scooter or bike, it’s
+              essential to stay visible. Stop by the bike shop in the University
+              Union to get lights or locks. Students get 10% off purchases and
+              30% off labor.
+            </p>
+            <p class="list-item-meta">
+              Submitted by Peak Adventures
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-reminder">Winter</span>
+              Have you registered yet? Sleigh your courses! 🎯
+            </div>
+            <p>
+              Classes are filling fast! Winter Intersession is your chance to
+              chill &amp; achieve — complete requirements, keep your graduation
+              moving, and heat up your winter success. Register today online at
+              MySacState.
+            </p>
+            <p class="list-item-meta">
+              Submitted by the College of Continuing Education
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-reminder">Event</span>
+              Trans Theory and Feminism: Histories of Activism
+            </div>
+            <p>
+              Join professors Tristan Josephson, M. Senyonga, and Rebekkah
+              Mulholland as they explore historical and theoretical intersections
+              between transgender studies and feminist movements. All are
+              welcome.
+            </p>
+            <p class="list-item-meta">
+              Wed, Nov. 19 · 1–2 p.m. · University Union Orchard Suite ·
+              Submitted by the PRIDE Center
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-reminder">Health</span>
+              Roll up and help beat last year’s flu shot record – protect the Hive!
+            </div>
+            <p>
+              Hornets, we’re close to a new flu shot record! In Fall 2024, 1,105
+              students got vaccinated. This fall, over 800 Hornets have rolled up
+              their sleeves — we need 299 more to beat last year’s total.
+            </p>
+            <p>
+              Get your free flu shot at The Cove (inside The WELL) on Thursday,
+              Nov. 20, from 11 a.m. to 3 p.m. No appointment needed.
+            </p>
+            <p class="list-item-meta">
+              Submitted by Student Health, Counseling, and Wellness Services
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              <span class="pill-label pill-reminder">Community</span>
+              Ubuntu Peace Circle: Honest Communication and Support (UGRD)
+            </div>
+            <p>
+              The Ubuntu Peace Circle is a safe space to share honest thoughts
+              and feelings for those who have been harmed or have caused harm.
+              The goal is to foster communication and support for a peaceable
+              self and community under shared agreements and healthy dialogues.
+            </p>
+            <p class="list-item-meta">
+              Thu, Nov. 20 · 5–6:30 p.m. · Sacramento Hall 161 · Submitted by
+              the Center for African Peace and Conflict Resolution; Project
+              Rebound
+            </p>
+          </li>
+
+          <li class="list-item">
+            <div class="list-item-title">
+              🌳 More resources to help you succeed
+            </div>
+            <p class="link-row">
+              <a href="#" target="_blank"
+                >Academic Advising – graduation requirements &amp; more</a
+              ><br />
+              <a href="#" target="_blank"
+                >Academic Calendars – campus closures, holidays &amp; key dates</a
+              ><br />
+              <a href="#" target="_blank"
+                >Associated Students, Inc. – recognized voice of Sac State students</a
+              ><br />
+              <a href="#" target="_blank">Scholarships – apply for assistance</a>
+            </p>
+          </li>
+        </ul>
+
+        <div class="back-to-top">
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="archive">
+        Thank you for reading Hornet Weekly! Missed last week’s edition or want
+        to check it out again?
+        <a href="#" target="_blank">Visit the Hornet Weekly Archive</a>.
+      </div>
+
+      <div class="social">
+        Connect with Student Affairs:<br />
+        <span>📸 <a href="#" target="_blank">@sacstatestudent on Instagram</a></span>
+        <span>▶️ <a href="#" target="_blank">Sac State Student on YouTube</a></span>
+        <span>🌐 <a href="#" target="_blank">Student Affairs website</a></span>
+      </div>
+
+      <div class="meta">
+        Distributed by Student Affairs Marketing &amp; Communications ·
+        <a href="mailto:hornetweekly@csus.edu">hornetweekly@csus.edu</a> ·
+        916-278-6060 · <a href="#" target="_blank">View Online</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
